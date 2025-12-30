@@ -1,27 +1,33 @@
 # SPDX-License-Identifier: GPL-2.0-only
+# Copyright 2024-2026 NXP
 
-config IIO_P3T1085
-	tristate
+config IIO_P3T
+	tristate "NXP P3T family temperature sensor core driver"
 	depends on (I2C || I3C)
+	help
+	  Say yes here to build support for NXP P3T family core driver.
+	  This option provides common functionality required by both I2C and
+	  I3C drivers.
 
-config IIO_P3T1085_I2C
-	tristate "NXP P3T1085 temprature sensor I2C driver"
-	select IIO_P3T1085
+	  To compile this driver as a module, choose M here: the module
+	  will be called p3t.
+
+config IIO_P3T_I2C
+	tristate "NXP P3T family temperature sensor I2C driver"
+	select IIO_P3T
 	select REGMAP_I2C
 	help
-	  Say yes here to build support for NXP P3T1085 I2C temperature
-	  sensor.
+	  Say yes here to build support for NXP P3T family I2C driver.
 
 	  To compile this driver as a module, choose M here: the module
-	  will be called p3t1085_i2c
+	  will be called p3t_i2c
 
-config IIO_P3T1085_I3C
-	tristate "NXP P3T1085 temprature sensor I3C driver"
-	select IIO_P3T1085
+config IIO_P3T_I3C
+	tristate "NXP P3T family temperature sensor I3C driver"
+	select IIO_P3T
 	select REGMAP_I3C
 	help
-	  Say yes here to build support for NXP P3T1085 I3C temperature
-	  sensor.
+	  Say yes here to build support for NXP P3T I3C family driver.
 
 	  To compile this driver as a module, choose M here: the module
-	  will be called p3t1085_i3c
+	  will be called p3t_i3c
